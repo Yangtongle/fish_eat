@@ -2,13 +2,17 @@
 
 《吞潮》是一款可以离线玩的 2D 单人「大鱼吃小鱼」游戏。你从一条只有 **20 厘米** 长的小鱼「三点」开始，穿过九片海域，靠捕食长到 **200 米**。开局时追着你跑的猎手，长大后也能一口吞下。
 
-**[下载单文件游戏（约 37 MB）](https://github.com/Yangtongle/fish_eat/raw/refs/heads/main/%E5%90%9E%E6%BD%AE.html)** · [下载完整项目 ZIP](https://github.com/Yangtongle/fish_eat/archive/refs/heads/main.zip) · [查看鱼种攻略和海域表](game/README.md)
+**[下载游戏和源码 ZIP（约 54 MB）](https://github.com/Yangtongle/fish_eat/archive/refs/heads/main.zip)** · [查看鱼种攻略和海域表](game/README.md)
+
+解压后，用 Chrome 或 Edge 打开文件夹里的 **吞潮.html** 即可游玩。
+
+只想要游戏？右键点击[单文件版（约 37 MB）](https://github.com/Yangtongle/fish_eat/raw/refs/heads/main/%E5%90%9E%E6%BD%AE.html)，选择「链接另存为」，文件名保留为 `吞潮.html`。直接点击链接可能会显示源代码。
 
 ![《吞潮》实机画面，玩家在风暴海脊完成九连吃，右侧的破浪旗鱼正在蓄力](./吞潮-实机画面.jpg)
 
 ## 开始游戏
 
-用 Chrome 或 Edge 打开下载好的 **吞潮.html**，点击「开始游戏」或按 **D**。如果下载的是 ZIP，先解压，再打开项目根目录里的同名文件。插画、音乐和音效都已打包进 HTML，单独把它发给朋友也能玩。
+打开游戏后，点击「开始游戏」或按 **D**，先吞掉眼前的小鱼。插画、音乐和音效都已打包进 HTML，单独把它发给朋友也能玩。
 
 | 操作 | 按键 |
 | --- | --- |
