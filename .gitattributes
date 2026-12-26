@@ -1,0 +1,12 @@
+* text=auto
+*.js text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
+# Keep the standalone build byte-for-byte identical on all platforms.
+/吞潮.html binary !eol linguist-generated=true

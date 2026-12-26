@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#042442">
+<title>吞潮 · 深海追猎</title>
+<style>/* styles */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ico-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8q3.6 4 0 8m3-11q6 7 0 14"/></symbol>
+ <symbol id="ico-quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+ <symbol id="ico-gear" viewBox="0 0 24 24"><path d="M9 2h6l.7 3 2 .9 3-.5 2 4-2.3 2v2l2 2-2.5 4-2.7-.8-2 1L14 22H9.5l-1-2.7-2-1-2.7.6-2.4-4 2-2v-2l-2-2 2.6-4 2.8.7 1.8-1Z"/><circle cx="12" cy="12" r="3.8"/></symbol>
+ <symbol id="ico-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="ico-exit" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="ico-play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21z" fill="currentColor"/></symbol>
+ <symbol id="ico-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.6"/></symbol>
+ <symbol id="ico-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" stroke-width="3.2"/></symbol>
+ <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.8 8.8a3.3 3.3 0 0 1 6.5.4c0 2.8-3.3 2.5-3.3 4.5m0 3.45v.15"/></symbol>
+ <symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14"/></symbol>
+ <symbol id="ico-back" viewBox="0 0 24 24"><path d="M10 4 2 12l8 8M2 12h20"/></symbol>
+</svg>
+<div id="frame">
+ <main id="board" aria-label="吞潮 · 大鱼吃小鱼">
+  <canvas id="water" aria-label="WASD 控制游动，鼠标左键冲刺，先破解带甲和带电的鱼。"></canvas>
+  <div id="loading">潜入浅湾…</div>
+  <div id="home" hidden>
+    <h1><img id="logo" alt="吞潮"></h1>
+    <div id="best" hidden></div>
+    <div class="launch">
+     <button id="start" class="gold"><svg><use href="#ico-play"/></svg>开始游戏</button>
+     <div class="hint" id="mainHint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>直接开游</span></div>
+    </div>
+    <button id="guide" class="pill"><svg><use href="#ico-help"/></svg>玩法说明</button>
+    <button id="book" class="pill"><svg><use href="#ico-book"/></svg>鱼群图鉴</button>
+  </div>
+  <div id="tools" hidden>
+    <button id="sound" aria-label="静音" title="静音 (M)"><svg><use href="#ico-sound"/></svg></button>
+    <button id="settings" aria-label="游戏设置" title="游戏设置"><svg><use href="#ico-gear"/></svg></button>
+    <button id="fullscreen" aria-label="全屏" title="全屏 (F)"><svg><use href="#ico-full"/></svg></button>
+    <button id="pause" hidden aria-label="暂停" title="暂停 (Esc)"><svg><use href="#ico-pause"/></svg></button>
+  </div>
+  <button type="button" id="boost" hidden aria-label="冲刺" title="鼠标左键沿当前方向冲刺"><svg viewBox="0 0 30 24"><path d="M2 3l9 9-9 9M14 3l9 9-9 9" stroke-width="3.5"/></svg><span id="power">冲刺</span><kbd>左键</kbd></button>
+  <div id="stick" hidden><i></i></div>
+  <div id="notice" hidden aria-live="polite"></div>
+  <div id="overlay" hidden>
+    <section id="card" hidden aria-label="游戏菜单" role="dialog" aria-modal="true">
+     <button id="close" class="circle" aria-label="关闭"><svg><use href="#ico-close"/></svg></button>
+     <div id="paused" class="pane" hidden>
+       <h2>暂停游戏</h2><div id="pauseStat" class="muted"></div>
+       <button id="resume" class="gold"><svg><use href="#ico-play"/></svg>继续游戏</button>
+       <div class="row"><button id="paHelp">玩法</button><button id="paBook">图鉴</button><button id="paPrefs">设置</button></div>
+       <button id="leave" class="textButton">结束本局，返回首页</button>
+     </div>
+     <div id="prefs" class="pane" hidden>
+       <h2>游戏设置</h2>
+       <div id="controls"></div>
+       <p class="muted">按 M 静音，按 F 切换全屏。</p>
+     </div>
+     <div id="instructions" class="pane" hidden>
+      <h2>玩法说明</h2>
+      <div class="how">
+       <div class="keys"><div><kbd>W</kbd></div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+       <div><strong>从 20 厘米游到 200 米</strong><p>WASD、方向键或按住鼠标右键拖动游泳，触屏直接拖动。<br>用鱼嘴碰猎物。游过九片海域，通关后可继续成长。</p></div>
+       <div class="symbol good">‹ ›</div><div><strong>追小鱼，连吃回血</strong><p>1.8 秒内继续吃就能连吃。每连吃 10 条、进入新海域<br>或吃掉破解后的特殊鱼，都可以恢复 20 点生命。</p></div>
+       <div class="symbol dashKey">左键</div><div><strong>看准时机冲刺</strong><p>鼠标左键或点「冲刺」，起步瞬间能躲咬，冷却 <span id="boostCooldown"></span> 秒。<br>被咬扣 20 点，保护 2.2 秒。红鳍鲨会转弯追人。</p></div>
+       <div class="symbol armor">甲</div><div><strong>铁甲鲀要先撞破壳</strong><p>靠近水面或海底引它斜冲，锁定后从侧面闪开。<br>它撞碎甲壳，身上的标记变绿，就可以回头吃。</p></div>
+       <div class="symbol spark">电</div><div><strong>雷纹鳐要先放完电</strong><p>看到紫圈就往外游，放电时留在圈内会受伤。<br>电圈消失后抓紧回头，趁它虚弱时吞食。</p></div>
+      </div>
+      <button id="got" class="gold">知道了</button>
+     </div>
+     <div id="atlas" class="pane" hidden>
+       <h2>鱼群图鉴</h2>
+       <canvas id="portrait" width="690" height="320"></canvas>
+       <h3 id="fishName"></h3><p id="measure"></p><p id="fishTip"></p>
+       <div id="species"></div>
+       <p id="discovery" class="muted"></p>
+     </div>
+     <div id="result" class="pane" hidden>
+       <div id="verdict"></div><h2 id="endTitle"></h2>
+       <div id="outcome"></div><div id="records"></div>
+       <div id="advice"></div>
+       <button id="further" class="gold advance" hidden><svg><use href="#ico-play"/></svg>继续无尽成长</button>
+       <button id="retry" class="gold advance" hidden>从本海域重试</button>
+       <button id="again" class="gold">再来一局</button>
+       <button id="return" class="textButton">返回首页</button>
+     </div>
+    </section>
+    <div id="count" hidden>准备</div>
+  </div>
+ </main>
+</div>
+<div id="rotate" hidden>横屏游玩，视野更开阔</div>
+<script>/* game */</script>
+</body></html>

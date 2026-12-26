@@ -1,0 +1,23 @@
+# Local builds, design drafts and test captures
+/tmp/
+/output/
+/docs/superpowers/
+/*.zip
+
+# Local dependencies and editor files
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Machine-specific settings and secrets
+.env
+.env.*
+.aws/
+.agents/
+.codex/
+*.key
+*.pem
+*.pfx
